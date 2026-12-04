@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siikyu — Simplicity, Designed for Everyday Life</title>
+  <meta
+    name="description"
+    content="Meet Siikyu. A new way to experience simplicity, designed for your everyday life. Coming soon to Android and iOS on Google Play and the App Store."
+  />
+
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles & Entrance Animations -->
+  <style>
+    :root {
+      --siikyu-charcoal: #404040;
+      --siikyu-surface: #f5f5f5;
+    }
+
+    html {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--siikyu-surface);
+      color: var(--siikyu-charcoal);
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Dot Grid */
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(64, 64, 64, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 30%, transparent 100%);
+    }
+
+    /* Scroll-triggered reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Navbar shadow on scroll */
+    .navbar-scrolled {
+      background-color: rgba(245, 245, 245, 0.92);
+      border-bottom-color: rgba(64, 64, 64, 0.12);
+      box-shadow: 0 1px 12px rgba(64, 64, 64, 0.05);
+    }
+
+    /* Desktop navigation active underline */
+    .nav-link-desktop {
+      position: relative;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #737373;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link-desktop:hover {
+      color: #404040;
+    }
+
+    .nav-link-desktop.is-active {
+      color: #404040;
+    }
+
+    .nav-link-desktop.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: #404040;
+    }
+
+    /* Mobile navigation active state */
+    .nav-link-mobile {
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #525252;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link-mobile:hover {
+      color: #404040;
+      background-color: rgba(64, 64, 64, 0.05);
+    }
+
+    .nav-link-mobile.is-active {
+      color: #404040;
+      background-color: rgba(64, 64, 64, 0.08);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#f5f5f5] text-[#404040] antialiased selection:bg-[#404040] selection:text-[#f5f5f5]">
+  <!-- Skip to main content link for keyboard accessibility -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#404040] focus:text-[#f5f5f5] focus:text-sm focus:font-medium"
+  >
+    Skip to content
+  </a>
+
+  <!-- ========================================================================
+       SHARED STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header
+    id="site-header"
+    class="sticky top-0 z-40 w-full transition-all duration-300 bg-[#f5f5f5]/85 backdrop-blur-md border-b border-[#404040]/10"
+  >
+    <nav
+      aria-label="Primary Navigation"
+      class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between"
+    >
+      <!-- Brand Logo -->
+      <a
+        href="#home"
+        data-nav="home"
+        class="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040] rounded-xl p-1 -ml-1"
+        aria-label="Siikyu Home"
+      >
+        <span class="siikyu-logo-mount" data-size="md" data-wordmark="true"></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" data-nav="home" class="nav-link-desktop is-active">Home</a>
+        <a href="#about" data-nav="about" class="nav-link-desktop">About</a>
+        <a href="#contact" data-nav="contact" class="nav-link-desktop">Contact</a>
+      </div>
+
+      <!-- Desktop Primary Action -->
+      <div class="hidden md:flex items-center">
+        <button
+          type="button"
+          data-action="get-app"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#404040] text-[#f5f5f5] text-sm font-medium tracking-[-0.01em] hover:bg-[#262626] transition-all duration-200 hover:shadow-md hover:shadow-[#404040]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f5f5]"
+        >
+          Get the App
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open menu"
+        class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-[#404040] hover:bg-[#404040]/8 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040]"
+      >
+        <i data-lucide="menu" id="icon-menu-open" class="w-5 h-5"></i>
+        <i data-lucide="x" id="icon-menu-close" class="w-5 h-5 hidden"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div
+      id="mobile-navigation"
+      class="md:hidden overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0 bg-[#f5f5f5]/95 backdrop-blur-md"
+    >
+      <div class="px-5 py-5 flex flex-col gap-2 border-t border-[#404040]/10">
+        <a href="#home" data-nav="home" class="nav-link-mobile is-active">Home</a>
+        <a href="#about" data-nav="about" class="nav-link-mobile">About</a>
+        <a href="#contact" data-nav="contact" class="nav-link-mobile">Contact</a>
+        <div class="pt-2">
+          <button
+            type="button"
+            data-action="get-app"
+            class="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#404040] text-[#f5f5f5] text-sm font-medium hover:bg-[#262626] transition-colors"
+          >
+            Get the App
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA (HOME, ABOUT & CONTACT VIEWS)
+       ======================================================================== -->
+  <main id="main-content" class="flex-1">
+
+    <!-- ======================================================================
+         VIEW 1: HOME PAGE (BRAND-FOCUSED, NO FEATURE MENTIONS)
+         ====================================================================== -->
+    <div id="view-home" class="page-view">
+      <!-- 1. Home Hero Section -->
+      <section
+        aria-labelledby="home-hero-heading"
+        class="relative overflow-hidden bg-[#f5f5f5] pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
+      >
+        <div class="absolute inset-0 pointer-events-none opacity-[0.45] bg-dot-grid" aria-hidden="true"></div>
+
+        <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+            <!-- Left Column: Brand Copy & Store Buttons -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <div class="reveal" style="transition-delay: 40ms;">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#ffffff] border border-[#404040]/12 shadow-[0_1px_4px_rgba(64,64,64,0.04)] mb-7">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#404040]" aria-hidden="true"></span>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#404040]">
+                    Coming soon to Android &amp; iOS
+                  </span>
+                </div>
+              </div>
+
+              <div class="reveal" style="transition-delay: 110ms;">
+                <h1
+                  id="home-hero-heading"
+                  class="text-5xl sm:text-6xl lg:text-[4.5rem] font-semibold tracking-[-0.045em] text-[#404040] leading-[1.03]"
+                >
+                  Meet Siikyu.
+                </h1>
+              </div>
+
+              <div class="reveal" style="transition-delay: 170ms;">
+                <p class="mt-6 text-lg sm:text-xl text-[#525252] leading-[1.65] max-w-xl mx-auto lg:mx-0">
+                  A new way to experience simplicity. Designed for your everyday life.
+                </p>
+                <p class="mt-4 text-sm font-medium text-[#737373] tracking-[0.01em]">
+                  Siikyu is coming to Android and iOS.
+                </p>
+              </div>
+
+              <div class="reveal" style="transition-delay: 230ms;">
+                <div class="mt-9 flex justify-center lg:justify-start">
+                  <div class="store-buttons-mount" data-variant="dark"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Minimalist Abstract Smartphone Mockup -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="reveal" style="transition-delay: 180ms;">
+                <div
+                  class="relative w-[280px] sm:w-[306px] rounded-[3rem] bg-[#404040] p-3 shadow-[0_36px_80px_-24px_rgba(38,38,38,0.42)] border border-[#525252]/40"
+                  aria-label="Siikyu mobile app welcome screen preview"
+                >
+                  <!-- Inner Phone Screen -->
+                  <div class="relative overflow-hidden rounded-[2.35rem] bg-gradient-to-b from-[#f5f5f5] via-[#efefef] to-[#e5e5e5] aspect-[9/19] flex flex-col justify-between p-6 text-[#404040]">
+                    <!-- Top Pill Notch -->
+                    <div class="flex justify-center">
+                      <div class="w-24 h-5 rounded-full bg-[#404040]" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- Abstract Ambient Rings -->
+                    <div
+                      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full border border-[#404040]/8 pointer-events-none"
+                      aria-hidden="true"
+                    ></div>
+                    <div
+                      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full border border-[#404040]/12 pointer-events-none"
+                      aria-hidden="true"
+                    ></div>
+
+                    <!-- Center Welcome Brand Mark -->
+                    <div class="relative z-10 flex flex-col items-center text-center my-auto">
+                      <div class="mb-4">
+                        <span class="siikyu-logo-mount" data-size="lg" data-wordmark="false"></span>
+                      </div>
+                      <p class="text-xl font-semibold tracking-[0.04em] text-[#404040]">
+                        Siikyu
+                      </p>
+                      <p class="mt-2 text-xs text-[#737373] max-w-[170px] leading-relaxed">
+                        Simplicity, crafted for everyday life.
+                      </p>
+                    </div>
+
+                    <!-- Bottom Welcome Indicator -->
+                    <div class="relative z-10 space-y-3">
+                      <div class="w-full py-3 rounded-2xl bg-[#404040] text-[#f5f5f5] text-xs font-medium text-center tracking-[0.02em]">
+                        Welcome to Siikyu
+                      </div>
+                      <div class="flex justify-center pt-1">
+                        <div class="w-24 h-1 rounded-full bg-[#404040]/25" aria-hidden="true"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Brand Introduction Section -->
+      <section
+        aria-labelledby="brand-intro-heading"
+        class="bg-[#ffffff] border-y border-[#404040]/10 py-24 sm:py-32"
+      >
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="reveal">
+            <div class="max-w-2xl mx-auto text-center">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#737373] mb-4">
+                THE SIIKYU PHILOSOPHY
+              </p>
+              <h2
+                id="brand-intro-heading"
+                class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.035em] text-[#404040] leading-[1.12]"
+              >
+                Something thoughtful is on its way.
+              </h2>
+              <p class="mt-5 text-base sm:text-lg text-[#525252] leading-[1.7]">
+                Siikyu is built around a simple idea: technology should feel
+                natural, thoughtful, and easy to embrace.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="reveal" style="transition-delay: 0ms;">
+              <div class="h-full rounded-[1.75rem] bg-[#f5f5f5]/75 border border-[#404040]/10 p-7 transition-all duration-300 hover:border-[#404040]/25 hover:-translate-y-0.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#ffffff] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-5">
+                  <i data-lucide="feather" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Effortless Clarity
+                </h3>
+                <p class="mt-2.5 text-sm text-[#525252] leading-relaxed">
+                  Designed with quiet precision so every interaction feels calm and intuitive.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal" style="transition-delay: 90ms;">
+              <div class="h-full rounded-[1.75rem] bg-[#f5f5f5]/75 border border-[#404040]/10 p-7 transition-all duration-300 hover:border-[#404040]/25 hover:-translate-y-0.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#ffffff] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-5">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Thoughtful Craft
+                </h3>
+                <p class="mt-2.5 text-sm text-[#525252] leading-relaxed">
+                  Built around the subtle details that make everyday technology a pleasure to use.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal" style="transition-delay: 180ms;">
+              <div class="h-full rounded-[1.75rem] bg-[#f5f5f5]/75 border border-[#404040]/10 p-7 transition-all duration-300 hover:border-[#404040]/25 hover:-translate-y-0.5">
+                <div class="w-11 h-11 rounded-2xl bg-[#ffffff] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-5">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Made for Today
+                </h3>
+                <p class="mt-2.5 text-sm text-[#525252] leading-relaxed">
+                  A modern mobile experience shaped to move naturally with your day.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. App Availability Section -->
+      <section
+        id="get-the-app"
+        aria-labelledby="app-availability-heading"
+        class="bg-[#f5f5f5] py-20 sm:py-28 scroll-mt-20"
+      >
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="reveal">
+            <div class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-[#404040] text-[#f5f5f5] px-6 py-14 sm:px-14 sm:py-20 shadow-[0_24px_60px_-20px_rgba(31,31,31,0.35)] text-center">
+              <div
+                class="absolute -top-28 -right-24 w-80 h-80 rounded-full bg-gradient-to-br from-[#ffffff]/10 to-transparent blur-3xl pointer-events-none"
+                aria-hidden="true"
+              ></div>
+              <div class="relative z-10 max-w-2xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5f5f5]/10 border border-[#f5f5f5]/15 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f5f5f5] mb-6">
+                  <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                  <span>Android &amp; iOS</span>
+                </div>
+                <h2
+                  id="app-availability-heading"
+                  class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.035em] text-[#f5f5f5] leading-[1.12]"
+                >
+                  Your next favorite app is almost here.
+                </h2>
+                <p class="mt-5 text-base sm:text-lg text-[#d4d4d4] leading-[1.7]">
+                  Siikyu is coming to Android and iOS. Soon, you&apos;ll be able
+                  to download it directly from the Google Play Store and the Apple
+                  App Store.
+                </p>
+                <div class="mt-9 flex justify-center">
+                  <div class="store-buttons-mount" data-variant="light"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Closing Call-to-Action Section -->
+      <section
+        aria-labelledby="home-cta-heading"
+        class="bg-[#f5f5f5] pb-24 sm:pb-32 pt-4"
+      >
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+          <div class="reveal">
+            <div class="flex justify-center mb-6">
+              <span class="siikyu-logo-mount" data-size="lg" data-wordmark="false"></span>
+            </div>
+            <h2
+              id="home-cta-heading"
+              class="text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-[-0.04em] text-[#404040] leading-[1.1]"
+            >
+              Stay tuned. Siikyu is coming.
+            </h2>
+            <p class="mt-4 text-base sm:text-lg text-[#737373]">
+              Thoughtfully crafted. Arriving soon on Android and iOS.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 2: ABOUT US PAGE
+         ====================================================================== -->
+    <div id="view-about" class="page-view hidden">
+      <!-- 1. About Hero Section -->
+      <section
+        aria-labelledby="about-hero-heading"
+        class="relative overflow-hidden bg-[#f5f5f5] pt-14 pb-20 sm:pt-20 sm:pb-28"
+      >
+        <div class="absolute inset-0 pointer-events-none opacity-[0.45] bg-dot-grid" aria-hidden="true"></div>
+
+        <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <div class="reveal" style="transition-delay: 40ms;">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#ffffff] border border-[#404040]/12 shadow-[0_1px_4px_rgba(64,64,64,0.04)] mb-7">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#404040]" aria-hidden="true"></span>
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#404040]">
+                    ABOUT SIIKYU
+                  </span>
+                </div>
+              </div>
+
+              <div class="reveal" style="transition-delay: 110ms;">
+                <h1
+                  id="about-hero-heading"
+                  class="text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-[-0.04em] text-[#404040] leading-[1.07]"
+                >
+                  Empowering Businesses to Grow Digitally.
+                </h1>
+              </div>
+
+              <div class="reveal" style="transition-delay: 180ms;">
+                <p class="mt-6 text-lg sm:text-xl text-[#525252] leading-[1.68] max-w-2xl mx-auto lg:mx-0">
+                  Siikyu is a subscription-based business management platform
+                  designed to simplify everyday business operations and help
+                  businesses embrace the digital future.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Column: Architectural Brand Visual -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="reveal" style="transition-delay: 160ms;">
+                <div class="relative w-full max-w-[340px] rounded-[2.25rem] bg-[#ffffff] border border-[#404040]/12 p-7 shadow-[0_28px_60px_-24px_rgba(38,38,38,0.18)]">
+                  <div class="flex items-center justify-between pb-5 border-b border-[#404040]/10">
+                    <span class="siikyu-logo-mount" data-size="sm" data-wordmark="true" data-tagline="true"></span>
+                    <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#737373]">
+                      Platform
+                    </span>
+                  </div>
+                  <div class="mt-6 space-y-3.5">
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#f5f5f5] border border-[#404040]/8">
+                      <span class="w-7 h-7 rounded-xl bg-[#404040] text-[#f5f5f5] text-xs font-semibold flex items-center justify-center shrink-0">
+                        01
+                      </span>
+                      <span class="text-sm font-medium text-[#404040]">
+                        Unified Business Operations
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#f5f5f5] border border-[#404040]/8">
+                      <span class="w-7 h-7 rounded-xl bg-[#404040] text-[#f5f5f5] text-xs font-semibold flex items-center justify-center shrink-0">
+                        02
+                      </span>
+                      <span class="text-sm font-medium text-[#404040]">
+                        Subscription-Based Access
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#f5f5f5] border border-[#404040]/8">
+                      <span class="w-7 h-7 rounded-xl bg-[#404040] text-[#f5f5f5] text-xs font-semibold flex items-center justify-center shrink-0">
+                        03
+                      </span>
+                      <span class="text-sm font-medium text-[#404040]">
+                        Built for Digital Growth
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Our Story Section -->
+      <section
+        aria-labelledby="our-story-heading"
+        class="bg-[#ffffff] border-y border-[#404040]/10 py-24 sm:py-32"
+      >
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5">
+              <div class="reveal">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#737373] mb-4">
+                  OUR STORY
+                </p>
+                <h2
+                  id="our-story-heading"
+                  class="text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-[#404040] leading-[1.14]"
+                >
+                  Built for the way businesses work.
+                </h2>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5 text-base sm:text-[17px] text-[#525252] leading-[1.78]">
+              <div class="reveal" style="transition-delay: 80ms;">
+                <p>
+                  Every business has its own journey, challenges, and ambitions.
+                  At Siikyu, we believe technology should make running a business
+                  simpler, more organized, and more accessible.
+                </p>
+              </div>
+              <div class="reveal" style="transition-delay: 140ms;">
+                <p>
+                  We created Siikyu with the vision of bringing essential business
+                  operations into one digital platform — helping businesses manage
+                  their everyday work while creating opportunities to grow and
+                  evolve.
+                </p>
+              </div>
+              <div class="reveal" style="transition-delay: 200ms;">
+                <p>
+                  From managing inventory and purchases to creating GST invoices
+                  and building an online presence, Siikyu is designed to support
+                  businesses at every step of their digital journey.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. What Siikyu Offers Section -->
+      <section
+        aria-labelledby="what-siikyu-offers-heading"
+        class="bg-[#f5f5f5] py-24 sm:py-32"
+      >
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="reveal">
+            <div class="max-w-2xl mx-auto text-center mb-14 sm:mb-16">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#737373] mb-4">
+                WHAT SIIKYU OFFERS
+              </p>
+              <h2
+                id="what-siikyu-offers-heading"
+                class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.035em] text-[#404040] leading-[1.12]"
+              >
+                Everything your business needs to move forward.
+              </h2>
+              <p class="mt-4 text-base sm:text-lg text-[#525252] leading-[1.7]">
+                One platform to help you manage your business operations and build
+                your digital presence.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="reveal h-full" style="transition-delay: 0ms;">
+              <article class="group h-full rounded-[1.75rem] bg-[#ffffff] border border-[#404040]/10 p-7 sm:p-8 transition-all duration-300 hover:border-[#404040]/28 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(38,38,38,0.16)]">
+                <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-6 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                  <i data-lucide="package" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Inventory Management
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.68]">
+                  Keep your products and stock organized while managing your inventory more efficiently.
+                </p>
+              </article>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="reveal h-full" style="transition-delay: 70ms;">
+              <article class="group h-full rounded-[1.75rem] bg-[#ffffff] border border-[#404040]/10 p-7 sm:p-8 transition-all duration-300 hover:border-[#404040]/28 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(38,38,38,0.16)]">
+                <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-6 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                  <i data-lucide="receipt" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  GST Billing
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.68]">
+                  Create GST-compliant bills and manage your everyday billing requirements.
+                </p>
+              </article>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="reveal h-full" style="transition-delay: 140ms;">
+              <article class="group h-full rounded-[1.75rem] bg-[#ffffff] border border-[#404040]/10 p-7 sm:p-8 transition-all duration-300 hover:border-[#404040]/28 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(38,38,38,0.16)]">
+                <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-6 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Invoice Creation
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.68]">
+                  Create professional invoices for your business transactions.
+                </p>
+              </article>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="reveal h-full" style="transition-delay: 210ms;">
+              <article class="group h-full rounded-[1.75rem] bg-[#ffffff] border border-[#404040]/10 p-7 sm:p-8 transition-all duration-300 hover:border-[#404040]/28 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(38,38,38,0.16)]">
+                <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-6 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                  <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Purchase Management
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.68]">
+                  Organize your purchases and maintain a clear view of your business procurement.
+                </p>
+              </article>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="reveal h-full" style="transition-delay: 280ms;">
+              <article class="group h-full rounded-[1.75rem] bg-[#ffffff] border border-[#404040]/10 p-7 sm:p-8 transition-all duration-300 hover:border-[#404040]/28 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(38,38,38,0.16)]">
+                <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-6 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                  <i data-lucide="megaphone" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Marketing
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.68]">
+                  Explore ways to promote your business and connect with your customers.
+                </p>
+              </article>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="reveal h-full" style="transition-delay: 350ms;">
+              <article class="group h-full rounded-[1.75rem] bg-[#ffffff] border border-[#404040]/10 p-7 sm:p-8 transition-all duration-300 hover:border-[#404040]/28 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(38,38,38,0.16)]">
+                <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-6 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                  <i data-lucide="store" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-[#404040]">
+                  Your Own E-commerce Platform
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.68]">
+                  Create your own online business presence and take your products into the digital marketplace.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Our Vision Section -->
+      <section
+        aria-labelledby="our-vision-heading"
+        class="bg-[#404040] text-[#f5f5f5] py-24 sm:py-32 relative overflow-hidden"
+      >
+        <div
+          class="absolute -top-32 right-0 w-96 h-96 rounded-full bg-gradient-to-br from-[#ffffff]/8 to-transparent blur-3xl pointer-events-none"
+          aria-hidden="true"
+        ></div>
+        <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <div class="reveal">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d4d4d4] mb-5">
+              OUR VISION
+            </p>
+            <h2
+              id="our-vision-heading"
+              class="text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold tracking-[-0.035em] text-[#f5f5f5] leading-[1.14]"
+            >
+              Our vision is to make digital business management accessible to every business.
+            </h2>
+            <p class="mt-6 text-base sm:text-lg text-[#d4d4d4] leading-[1.75] max-w-2xl mx-auto">
+              We envision a future where businesses of every size can use simple,
+              accessible technology to manage their operations, reach more
+              customers, and unlock new opportunities for growth.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Why Siikyu Section -->
+      <section
+        aria-labelledby="why-siikyu-heading"
+        class="bg-[#ffffff] border-b border-[#404040]/10 py-24 sm:py-32"
+      >
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="reveal">
+            <div class="max-w-xl mb-14">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#737373] mb-4">
+                WHY SIIKYU
+              </p>
+              <h2
+                id="why-siikyu-heading"
+                class="text-3xl sm:text-4xl font-semibold tracking-[-0.035em] text-[#404040] leading-[1.14]"
+              >
+                Designed around clarity and purpose.
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            <div class="reveal" style="transition-delay: 0ms;">
+              <div class="pt-6 border-t border-[#404040]/18">
+                <span class="text-xs font-semibold tracking-[0.16em] text-[#737373]">01</span>
+                <h3 class="mt-4 text-xl font-semibold tracking-[-0.025em] text-[#404040]">
+                  Simplicity
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.72]">
+                  Technology should make everyday business work easier to understand and manage.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal" style="transition-delay: 90ms;">
+              <div class="pt-6 border-t border-[#404040]/18">
+                <span class="text-xs font-semibold tracking-[0.16em] text-[#737373]">02</span>
+                <h3 class="mt-4 text-xl font-semibold tracking-[-0.025em] text-[#404040]">
+                  Connected Business Operations
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.72]">
+                  Bring important business activities together in one digital environment.
+                </p>
+              </div>
+            </div>
+
+            <div class="reveal" style="transition-delay: 180ms;">
+              <div class="pt-6 border-t border-[#404040]/18">
+                <span class="text-xs font-semibold tracking-[0.16em] text-[#737373]">03</span>
+                <h3 class="mt-4 text-xl font-semibold tracking-[-0.025em] text-[#404040]">
+                  Digital Growth
+                </h3>
+                <p class="mt-3 text-sm sm:text-[15px] text-[#525252] leading-[1.72]">
+                  Help businesses take their next step toward building a stronger digital presence.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Closing Call-to-Action Section -->
+      <section
+        aria-labelledby="about-cta-heading"
+        class="bg-[#f5f5f5] py-20 sm:py-28"
+      >
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="reveal">
+            <div class="rounded-[2rem] sm:rounded-[2.5rem] bg-[#ffffff] border border-[#404040]/12 px-6 py-14 sm:px-14 sm:py-20 text-center shadow-[0_20px_50px_-24px_rgba(38,38,38,0.12)]">
+              <h2
+                id="about-cta-heading"
+                class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.035em] text-[#404040] leading-[1.12]"
+              >
+                Ready to take your business forward?
+              </h2>
+              <p class="mt-4 text-base sm:text-lg text-[#525252] leading-[1.7] max-w-xl mx-auto">
+                Discover a simpler way to manage your business and explore new
+                opportunities with Siikyu.
+              </p>
+
+              <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button
+                  type="button"
+                  data-nav="home"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#f5f5f5] border border-[#404040]/20 text-[#404040] text-sm font-medium hover:bg-[#e5e5e5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040]"
+                >
+                  <span>Explore Siikyu</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+
+                <button
+                  type="button"
+                  data-action="open-app-modal"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#404040] text-[#f5f5f5] text-sm font-medium hover:bg-[#262626] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040] focus-visible:ring-offset-2"
+                >
+                  <span>Get the App</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="mt-10 pt-8 border-t border-[#404040]/10 flex flex-col items-center">
+                <p class="text-xs font-medium uppercase tracking-[0.16em] text-[#737373] mb-5">
+                  Coming soon to Android &amp; iOS
+                </p>
+                <div class="store-buttons-mount" data-variant="dark"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 3: CONTACT US PAGE
+         ====================================================================== -->
+    <div id="view-contact" class="page-view hidden">
+      <!-- 1. Contact Hero Section -->
+      <section
+        aria-labelledby="contact-hero-heading"
+        class="relative overflow-hidden bg-[#f5f5f5] pt-16 pb-20 sm:pt-24 sm:pb-28"
+      >
+        <div class="absolute inset-0 pointer-events-none opacity-[0.45] bg-dot-grid" aria-hidden="true"></div>
+        <div
+          class="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[20rem] rounded-full bg-gradient-to-b from-[#ffffff]/80 via-[#e5e5e5]/40 to-transparent blur-3xl pointer-events-none"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <div class="reveal" style="transition-delay: 40ms;">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#ffffff] border border-[#404040]/12 shadow-[0_1px_4px_rgba(64,64,64,0.04)] mb-7">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#404040]" aria-hidden="true"></span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#404040]">
+                GET IN TOUCH
+              </span>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay: 110ms;">
+            <h1
+              id="contact-hero-heading"
+              class="text-4xl sm:text-5xl lg:text-[4rem] font-semibold tracking-[-0.04em] text-[#404040] leading-[1.06]"
+            >
+              Let&apos;s start a conversation.
+            </h1>
+          </div>
+
+          <div class="reveal" style="transition-delay: 180ms;">
+            <p class="mt-6 text-lg sm:text-xl text-[#525252] leading-[1.68] max-w-2xl mx-auto font-normal">
+              Have a question, need assistance, or interested in Siikyu?
+              We&apos;d love to hear from you. Reach out to the right team and
+              we&apos;ll be happy to connect.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Contact Options Section -->
+      <section
+        aria-labelledby="contact-options-heading"
+        class="bg-[#f5f5f5] pb-20 sm:pb-28"
+      >
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <h2 id="contact-options-heading" class="sr-only">Direct Contact Options</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- Card 1: Customer Support -->
+            <div class="reveal h-full" style="transition-delay: 0ms;">
+              <article class="group h-full rounded-[2rem] bg-[#ffffff] border border-[#404040]/12 p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:border-[#404040]/30 hover:-translate-y-1 hover:shadow-[0_20px_45px_-20px_rgba(38,38,38,0.16)]">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-7 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                  </div>
+
+                  <h3 class="text-2xl font-semibold tracking-[-0.025em] text-[#404040]">
+                    Customer Support
+                  </h3>
+
+                  <p class="mt-3.5 text-sm sm:text-[15px] leading-[1.7] text-[#525252]">
+                    Need help or have questions about Siikyu? Our support team is here to assist you.
+                  </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-[#404040]/10 flex flex-col gap-5">
+                  <a
+                    href="mailto:support@siikyu.com"
+                    data-mailto="support@siikyu.com"
+                    class="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-[#404040] hover:text-[#1f1f1f] transition-colors break-all"
+                  >
+                    <i data-lucide="mail" class="w-4 h-4 text-[#737373] shrink-0"></i>
+                    <span class="underline decoration-[#404040]/25 underline-offset-4 hover:decoration-[#404040]">
+                      support@siikyu.com
+                    </span>
+                  </a>
+
+                  <a
+                    href="mailto:support@siikyu.com"
+                    data-mailto="support@siikyu.com"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#404040] text-[#f5f5f5] text-sm font-medium tracking-[-0.01em] hover:bg-[#262626] transition-all duration-200 hover:shadow-md hover:shadow-[#404040]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ffffff]"
+                  >
+                    <span>Email Support</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <!-- Card 2: Sales Enquiries -->
+            <div class="reveal h-full" style="transition-delay: 100ms;">
+              <article class="group h-full rounded-[2rem] bg-[#ffffff] border border-[#404040]/12 p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 hover:border-[#404040]/30 hover:-translate-y-1 hover:shadow-[0_20px_45px_-20px_rgba(38,38,38,0.16)]">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-[#f5f5f5] border border-[#404040]/10 flex items-center justify-center text-[#404040] mb-7 transition-colors duration-300 group-hover:bg-[#404040] group-hover:text-[#f5f5f5] group-hover:border-[#404040]">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                  </div>
+
+                  <h3 class="text-2xl font-semibold tracking-[-0.025em] text-[#404040]">
+                    Sales Enquiries
+                  </h3>
+
+                  <p class="mt-3.5 text-sm sm:text-[15px] leading-[1.7] text-[#525252]">
+                    Interested in Siikyu for your business? Connect with our sales team to learn more about our subscription plans and offerings.
+                  </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-[#404040]/10 flex flex-col gap-5">
+                  <a
+                    href="mailto:sales@siikyu.com"
+                    data-mailto="sales@siikyu.com"
+                    class="inline-flex items-center gap-2.5 text-sm sm:text-base font-medium text-[#404040] hover:text-[#1f1f1f] transition-colors break-all"
+                  >
+                    <i data-lucide="mail" class="w-4 h-4 text-[#737373] shrink-0"></i>
+                    <span class="underline decoration-[#404040]/25 underline-offset-4 hover:decoration-[#404040]">
+                      sales@siikyu.com
+                    </span>
+                  </a>
+
+                  <a
+                    href="mailto:sales@siikyu.com"
+                    data-mailto="sales@siikyu.com"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#404040] text-[#f5f5f5] text-sm font-medium tracking-[-0.01em] hover:bg-[#262626] transition-all duration-200 hover:shadow-md hover:shadow-[#404040]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ffffff]"
+                  >
+                    <span>Contact Sales</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Contact Form Section -->
+      <section
+        aria-labelledby="contact-form-heading"
+        class="bg-[#ffffff] border-y border-[#404040]/10 py-24 sm:py-32"
+      >
+        <div class="max-w-3xl mx-auto px-5 sm:px-8">
+          <div class="reveal">
+            <div class="text-center mb-12 sm:mb-14">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#737373] mb-4">
+                MESSAGE SIIKYU
+              </p>
+              <h2
+                id="contact-form-heading"
+                class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.035em] text-[#404040] leading-[1.12]"
+              >
+                Send us a message.
+              </h2>
+              <p class="mt-4 text-base sm:text-lg text-[#525252] leading-[1.7] max-w-xl mx-auto">
+                Tell us a little about what you need, and we&apos;ll get back to you.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay: 90ms;">
+            <form
+              id="contact-form"
+              novalidate
+              class="rounded-[2rem] bg-[#f5f5f5]/55 border border-[#404040]/12 p-6 sm:p-10 shadow-[0_18px_45px_-28px_rgba(38,38,38,0.12)] space-y-6"
+            >
+              <!-- Row 1: Full Name & Email Address -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label
+                    for="contact-full-name"
+                    class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#404040] mb-2.5"
+                  >
+                    Full Name <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="contact-full-name"
+                    name="fullName"
+                    type="text"
+                    autocomplete="name"
+                    required
+                    placeholder="Your full name"
+                    class="contact-input w-full rounded-2xl bg-[#f5f5f5]/75 border border-[#404040]/15 hover:border-[#404040]/30 focus:border-[#404040] px-4 py-3.5 text-sm sm:text-[15px] text-[#404040] placeholder:text-[#737373]/75 transition-all duration-200 focus:outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#404040]/15"
+                  />
+                  <p
+                    id="error-fullName"
+                    role="alert"
+                    class="hidden mt-2 flex items-center gap-1.5 text-xs font-medium text-[#404040]"
+                  ></p>
+                </div>
+
+                <div>
+                  <label
+                    for="contact-email"
+                    class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#404040] mb-2.5"
+                  >
+                    Email Address <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    placeholder="you@example.com"
+                    class="contact-input w-full rounded-2xl bg-[#f5f5f5]/75 border border-[#404040]/15 hover:border-[#404040]/30 focus:border-[#404040] px-4 py-3.5 text-sm sm:text-[15px] text-[#404040] placeholder:text-[#737373]/75 transition-all duration-200 focus:outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#404040]/15"
+                  />
+                  <p
+                    id="error-email"
+                    role="alert"
+                    class="hidden mt-2 flex items-center gap-1.5 text-xs font-medium text-[#404040]"
+                  ></p>
+                </div>
+              </div>
+
+              <!-- Row 2: Subject & Enquiry Type -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label
+                    for="contact-subject"
+                    class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#404040] mb-2.5"
+                  >
+                    Subject <span aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    type="text"
+                    required
+                    placeholder="How can we help?"
+                    class="contact-input w-full rounded-2xl bg-[#f5f5f5]/75 border border-[#404040]/15 hover:border-[#404040]/30 focus:border-[#404040] px-4 py-3.5 text-sm sm:text-[15px] text-[#404040] placeholder:text-[#737373]/75 transition-all duration-200 focus:outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#404040]/15"
+                  />
+                  <p
+                    id="error-subject"
+                    role="alert"
+                    class="hidden mt-2 flex items-center gap-1.5 text-xs font-medium text-[#404040]"
+                  ></p>
+                </div>
+
+                <div>
+                  <label
+                    for="contact-enquiry-type"
+                    class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#404040] mb-2.5"
+                  >
+                    Enquiry Type
+                  </label>
+                  <div class="relative">
+                    <select
+                      id="contact-enquiry-type"
+                      name="enquiryType"
+                      class="w-full rounded-2xl bg-[#f5f5f5]/75 border border-[#404040]/15 hover:border-[#404040]/30 focus:border-[#404040] px-4 py-3.5 pr-10 text-sm sm:text-[15px] text-[#404040] transition-all duration-200 focus:outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#404040]/15 appearance-none cursor-pointer"
+                    >
+                      <option value="General Enquiry">General Enquiry</option>
+                      <option value="Customer Support">Customer Support</option>
+                      <option value="Sales Enquiry">Sales Enquiry</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <i
+                      data-lucide="chevron-down"
+                      class="w-4 h-4 text-[#737373] pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 3: Message -->
+              <div>
+                <label
+                  for="contact-message"
+                  class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#404040] mb-2.5"
+                >
+                  Message <span aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Share the details of your enquiry..."
+                  class="contact-input w-full rounded-2xl bg-[#f5f5f5]/75 border border-[#404040]/15 hover:border-[#404040]/30 focus:border-[#404040] px-4 py-3.5 text-sm sm:text-[15px] text-[#404040] placeholder:text-[#737373]/75 transition-all duration-200 focus:outline-none focus:bg-[#ffffff] focus:ring-2 focus:ring-[#404040]/15 resize-y min-h-[140px]"
+                ></textarea>
+                <p
+                  id="error-message"
+                  role="alert"
+                  class="hidden mt-2 flex items-center gap-1.5 text-xs font-medium text-[#404040]"
+                ></p>
+              </div>
+
+              <!-- Dynamic Form Status Banner -->
+              <div id="contact-status-banner" class="hidden" aria-live="polite"></div>
+
+              <!-- Submit Row -->
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p class="text-xs text-[#737373] leading-relaxed">
+                  Submitting opens your default email app with your message
+                  addressed to
+                  <span id="contact-recipient-hint" class="font-medium text-[#404040]">
+                    support@siikyu.com
+                  </span>.
+                </p>
+
+                <button
+                  type="submit"
+                  id="contact-submit-btn"
+                  class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#404040] text-[#f5f5f5] text-sm font-medium tracking-[-0.01em] hover:bg-[#262626] disabled:opacity-65 disabled:cursor-not-allowed transition-all duration-200 hover:shadow-lg hover:shadow-[#404040]/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f5f5]"
+                >
+                  <span id="contact-submit-label">Send Message</span>
+                  <i data-lucide="send" id="contact-submit-icon" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Final CTA Section -->
+      <section
+        aria-labelledby="contact-cta-heading"
+        class="bg-[#f5f5f5] py-20 sm:py-28"
+      >
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+          <div class="reveal">
+            <div class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-[#404040] text-[#f5f5f5] px-6 py-14 sm:px-14 sm:py-20 shadow-[0_24px_60px_-20px_rgba(31,31,31,0.35)] text-center">
+              <div
+                class="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-[#ffffff]/10 to-transparent blur-3xl pointer-events-none"
+                aria-hidden="true"
+              ></div>
+              <div
+                class="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-gradient-to-tr from-[#1f1f1f]/70 to-transparent blur-3xl pointer-events-none"
+                aria-hidden="true"
+              ></div>
+
+              <div class="relative z-10 max-w-2xl mx-auto">
+                <h2
+                  id="contact-cta-heading"
+                  class="text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.035em] text-[#f5f5f5] leading-[1.12]"
+                >
+                  We&apos;re just an email away.
+                </h2>
+                <p class="mt-5 text-base sm:text-lg text-[#d4d4d4] leading-[1.7]">
+                  Whether you need assistance or want to explore business
+                  opportunities with Siikyu, we&apos;re always happy to hear from
+                  you.
+                </p>
+
+                <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+                  <a
+                    href="mailto:support@siikyu.com"
+                    data-mailto="support@siikyu.com"
+                    class="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-[#f5f5f5] text-[#404040] text-sm sm:text-[15px] font-medium hover:bg-[#ffffff] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5f5f5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#404040]"
+                  >
+                    <i data-lucide="headphones" class="w-4 h-4 shrink-0"></i>
+                    <span>support@siikyu.com</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                  </a>
+
+                  <a
+                    href="mailto:sales@siikyu.com"
+                    data-mailto="sales@siikyu.com"
+                    class="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-[#f5f5f5]/10 border border-[#f5f5f5]/20 text-[#f5f5f5] text-sm sm:text-[15px] font-medium hover:bg-[#f5f5f5]/18 hover:border-[#f5f5f5]/35 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5f5f5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#404040]"
+                  >
+                    <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+                    <span>sales@siikyu.com</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER COMPONENT
+       ======================================================================== -->
+  <footer class="bg-[#f5f5f5] border-t border-[#404040]/12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-12 border-b border-[#404040]/10">
+        <!-- Brand Column -->
+        <div class="md:col-span-6 space-y-4">
+          <a
+            href="#home"
+            data-nav="home"
+            class="inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040] rounded-xl"
+            aria-label="Siikyu Home"
+          >
+            <span class="siikyu-logo-mount" data-size="sm" data-wordmark="true"></span>
+          </a>
+          <p class="text-sm text-[#737373] leading-relaxed max-w-xs">
+            A new way to experience simplicity. Coming soon to Android and iOS.
+          </p>
+        </div>
+
+        <!-- Brand Navigation Column -->
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#404040] mb-4">
+            Brand
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a
+                href="#home"
+                data-nav="home"
+                class="footer-nav-link text-[#404040] font-medium transition-colors"
+              >
+                Home
+              </a>
+            </li>
+            <li>
+              <a
+                href="#about"
+                data-nav="about"
+                class="footer-nav-link text-[#525252] hover:text-[#404040] transition-colors"
+              >
+                About
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                data-nav="contact"
+                class="footer-nav-link text-[#525252] hover:text-[#404040] transition-colors"
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Legal Navigation Column -->
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#404040] mb-4">
+            Legal
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <a
+                href="#privacy-policy"
+                data-placeholder-link="Privacy Policy"
+                class="text-[#525252] hover:text-[#404040] transition-colors"
+              >
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a
+                href="#terms-and-conditions"
+                data-placeholder-link="Terms & Conditions"
+                class="text-[#525252] hover:text-[#404040] transition-colors"
+              >
+                Terms &amp; Conditions
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#737373]">
+        <p>&copy; <span id="current-year"></span> Siikyu. All rights reserved.</p>
+        <p class="tracking-[0.02em]">Coming soon to Google Play &amp; App Store</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       GET THE APP MODAL (TRIGGERED FROM ABOUT / CONTACT PAGES)
+       ======================================================================== -->
+  <div
+    id="get-app-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="get-app-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+  >
+    <!-- Backdrop -->
+    <div
+      id="get-app-modal-backdrop"
+      class="absolute inset-0 bg-[#262626]/60 backdrop-blur-sm transition-opacity"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Modal Panel -->
+    <div class="relative z-10 w-full max-w-lg rounded-[2rem] bg-[#f5f5f5] border border-[#404040]/15 p-7 sm:p-10 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.4)] text-center">
+      <button
+        type="button"
+        id="get-app-modal-close"
+        aria-label="Close modal"
+        class="absolute top-5 right-5 p-2 rounded-full text-[#737373] hover:text-[#404040] hover:bg-[#404040]/8 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#404040]"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex justify-center mb-5">
+        <span class="siikyu-logo-mount" data-size="md" data-wordmark="true"></span>
+      </div>
+
+      <h3
+        id="get-app-modal-title"
+        class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#404040]"
+      >
+        Siikyu is coming soon.
+      </h3>
+      <p class="mt-3 text-sm sm:text-base text-[#525252] leading-relaxed max-w-sm mx-auto">
+        Siikyu will be available on Android and iOS via the Google Play Store
+        and the Apple App Store.
+      </p>
+
+      <div class="mt-8 flex justify-center">
+        <div class="store-buttons-mount" data-variant="dark"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MINIMAL TOAST NOTIFICATION COMPONENT
+       ======================================================================== -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out px-4 w-full max-w-md flex justify-center pointer-events-none opacity-0 translate-y-4"
+  >
+    <div class="pointer-events-auto inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#404040] text-[#f5f5f5] text-sm font-medium shadow-[0_14px_34px_-6px_rgba(0,0,0,0.35)] border border-[#f5f5f5]/12">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-[#d4d4d4] shrink-0"></i>
+      <span id="toast-message" class="leading-snug"></span>
+      <button
+        type="button"
+        id="toast-dismiss"
+        aria-label="Dismiss notification"
+        class="ml-1 p-1 rounded-lg text-[#d4d4d4] hover:text-[#ffffff] hover:bg-[#ffffff]/10 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#f5f5f5]"
+      >
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * ======================================================================
+       * 1. SIIKYU CONFIGURATION — STORE URLS, CONTACT EMAILS & BRAND ASSETS
+       * ======================================================================
+       * Replace the placeholder store URLs below with live store links once
+       * the Android and iOS applications are published.
+       */
+      const SIIKYU_CONFIG = {
+        storeUrls: {
+          googlePlay: '#google-play-placeholder', // Replace with Google Play URL when live
+          appStore: '#app-store-placeholder',     // Replace with Apple App Store URL when live
+        },
+        contactEmails: {
+          support: 'support@siikyu.com',
+          sales: 'sales@siikyu.com',
+        },
+        brandAssets: {
+          // Set to your local/hosted logo path (e.g. './siikyu-logo.webp') to render the raster file directly.
+          // When empty or if loading fails, the crisp vector SVG logo renders automatically.
+          logoSrc: '',
+        },
+        seo: {
+          home: {
+            title: 'Siikyu — Simplicity, Designed for Everyday Life',
+            description:
+              'Meet Siikyu. A new way to experience simplicity, designed for your everyday life. Coming soon to Android and iOS on Google Play and the App Store.',
+          },
+          about: {
+            title: 'About Siikyu — Empowering Businesses to Grow Digitally',
+            description:
+              'Siikyu is a subscription-based business management platform designed to simplify everyday business operations and help businesses embrace the digital future.',
+          },
+          contact: {
+            title: 'Contact Us | Siikyu',
+            description:
+              "Get in touch with Siikyu for customer support, sales enquiries, and general questions. We're happy to help.",
+          },
+        },
+      };
+
+      let currentPage = 'home';
+      let toastTimeout = null;
+      let revealObserver = null;
+
+      /**
+       * ======================================================================
+       * 2. CLIPBOARD & SAFE MAILTO UTILITIES
+       * ======================================================================
+       */
+      function copyTextToClipboard(text) {
+        try {
+          const textArea = document.createElement('textarea');
+          textArea.value = text;
+          textArea.setAttribute('readonly', '');
+          textArea.style.position = 'fixed';
+          textArea.style.opacity = '0';
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function openMailtoSafely(mailtoUrl, emailAddress) {
+        try {
+          if (
+            window.location &&
+            (window.location.protocol === 'blob:' || window.location.protocol === 'about:')
+          ) {
+            if (emailAddress) {
+              copyTextToClipboard(emailAddress);
+              showToast(
+                'Copied ' + emailAddress + ' — external mailto links open automatically once deployed.'
+              );
+            }
+            return false;
+          }
+          window.location.href = mailtoUrl;
+          return true;
+        } catch (err) {
+          if (emailAddress) {
+            showToast('Please email us directly at ' + emailAddress + '.');
+          }
+          return false;
+        }
+      }
+
+      /**
+       * ======================================================================
+       * 3. TOAST NOTIFICATION SYSTEM
+       * ======================================================================
+       */
+      function showToast(message) {
+        const banner = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        if (!banner || !msgEl) return;
+
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+        }
+
+        msgEl.textContent = message;
+        banner.classList.remove('opacity-0', 'translate-y-4');
+        banner.classList.add('opacity-100', 'translate-y-0');
+
+        toastTimeout = setTimeout(dismissToast, 3600);
+      }
+
+      function dismissToast() {
+        const banner = document.getElementById('toast-banner');
+        if (!banner) return;
+        if (toastTimeout) {
+          clearTimeout(toastTimeout);
+        }
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-4');
+      }
+
+      /**
+       * ======================================================================
+       * 4. REUSABLE SVG TEMPLATES (SIIKYU LOGO & STORE DOWNLOAD BUTTONS)
+       * ======================================================================
+       */
+      function buildSiikyuLogoHTML(options) {
+        const size = options.size || 'md';
+        const showWordmark = options.showWordmark !== false;
+        const showTagline = options.showTagline === true;
+
+        const dims =
+          size === 'sm'
+            ? { box: 'w-9 h-9 rounded-xl', svg: 'w-6 h-7', wordmarkH: 'h-6', img: 'h-9 w-auto', tagline: 'text-[8px]' }
+            : size === 'lg'
+            ? { box: 'w-14 h-14 rounded-2xl', svg: 'w-9 h-11', wordmarkH: 'h-9', img: 'h-14 w-auto', tagline: 'text-[10px]' }
+            : { box: 'w-10 h-10 rounded-xl', svg: 'w-7 h-8', wordmarkH: 'h-7', img: 'h-10 w-auto', tagline: 'text-[9px]' };
+
+        if (SIIKYU_CONFIG.brandAssets.logoSrc) {
+          return (
+            '<span class="inline-flex items-center gap-3.5 select-none group">' +
+            '<img src="' +
+            SIIKYU_CONFIG.brandAssets.logoSrc +
+            '" alt="Siikyu logo" class="object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.03] ' +
+            dims.img +
+            '" />' +
+            '</span>'
+          );
+        }
+
+        const emblemSVG =
+          '<span class="inline-flex items-center justify-center border transition-transform duration-300 group-hover:scale-[1.04] ' +
+          dims.box +
+          ' bg-[#ffffff] border-[#404040]/12 shadow-[0_2px_8px_rgba(64,64,64,0.06)]" aria-hidden="true">' +
+          '<svg viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" class="' +
+          dims.svg +
+          '">' +
+          '<path d="M17 6C11.5 6 8 9.8 8 15V28L12.5 23.5L17 28V6Z" fill="#CFE4E0" stroke="#2B2420" stroke-width="2.6" stroke-linejoin="round" />' +
+          '<path d="M17 6H49C53 6 56 9 56 13V65C56 68 57.8 70.5 60 72L53.5 68.5L48 72L42.5 68.5L37 72L31.5 68.5L26 72L20.5 68.5C18.2 66.5 17 63.5 17 59.5V6Z" fill="#ECF5F3" stroke="#2B2420" stroke-width="2.6" stroke-linejoin="round" />' +
+          '<line x1="30" y1="13" x2="43" y2="13" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="22" y1="20" x2="32" y2="20" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="22" y1="26" x2="32" y2="26" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="22" y1="32" x2="32" y2="32" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="22" y1="38" x2="32" y2="38" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="41" y1="20" x2="51" y2="20" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="41" y1="26" x2="51" y2="26" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="41" y1="32" x2="51" y2="32" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="41" y1="38" x2="51" y2="38" stroke="#2B2420" stroke-width="2.4" stroke-linecap="round" />' +
+          '<line x1="25" y1="44.5" x2="48" y2="44.5" stroke="#2B2420" stroke-width="2.3" stroke-linecap="round" />' +
+          '<circle cx="36.5" cy="56.5" r="9.8" fill="#FFFFFF" stroke="#2B2420" stroke-width="2.2" />' +
+          '<circle cx="36.5" cy="56.5" r="7.2" fill="#F4E73A" stroke="#2B2420" stroke-width="1.4" />' +
+          '<path d="M33.2 52.8H39.8M33.2 55.3H39.8M35.2 52.8C37.6 52.8 38.2 54.4 37.6 55.9C37 57.2 35.6 57.6 33.8 57.6L38.8 61.5" stroke="#231F20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+          '</svg>' +
+          '</span>';
+
+        const wordmarkSVG = showWordmark
+          ? '<span class="inline-flex flex-col items-start leading-none">' +
+            '<svg viewBox="0 0 148 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="' +
+            dims.wordmarkH +
+            ' w-auto" role="img" aria-label="Siikyu">' +
+            '<circle cx="27.2" cy="8.2" r="4.6" fill="#404040" stroke="#404040" stroke-width="1.4" />' +
+            '<circle cx="38.2" cy="8.2" r="4.6" fill="#404040" stroke="#404040" stroke-width="1.4" />' +
+            '<text x="3" y="32" fill="#404040" stroke="#404040" stroke-width="2" stroke-linejoin="round" paint-order="stroke fill" font-family="\'Plus Jakarta Sans\', \'Arial Black\', sans-serif" font-weight="800" font-size="31" letter-spacing="2.2">siikyu</text>' +
+            '</svg>' +
+            (showTagline
+              ? '<span class="mt-0.5 px-1.5 py-0.5 rounded bg-[#F4E73A] text-[#231F20] font-bold tracking-[0.06em] uppercase leading-none ' +
+                dims.tagline +
+                '">AAPKA BILLING SAATHI</span>'
+              : '') +
+            '</span>'
+          : '';
+
+        return (
+          '<span class="inline-flex items-center gap-3.5 select-none group">' +
+          emblemSVG +
+          wordmarkSVG +
+          '</span>'
+        );
+      }
+
+      function buildStoreButtonsHTML(variant) {
+        const isLight = variant === 'light';
+        const btnClass = isLight
+          ? 'bg-[#f5f5f5] text-[#404040] border-[#f5f5f5] hover:bg-[#ffffff] hover:shadow-lg hover:shadow-black/20 focus-visible:ring-[#f5f5f5]'
+          : 'bg-[#404040] text-[#f5f5f5] border-[#404040] hover:bg-[#2b2b2b] hover:shadow-lg hover:shadow-[#404040]/15 focus-visible:ring-[#404040]';
+        const subClass = isLight ? 'text-[#525252]' : 'text-[#d4d4d4]';
+
+        return (
+          '<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">' +
+          '<a href="' +
+          SIIKYU_CONFIG.storeUrls.googlePlay +
+          '" data-store-btn="googlePlay" aria-label="Siikyu coming soon on Google Play" class="group inline-flex items-center justify-center sm:justify-start gap-3.5 px-5 py-3.5 rounded-2xl border transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ' +
+          btnClass +
+          '">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">' +
+          '<path d="M3.609 1.814L13.792 12 3.61 22.186a1.83 1.83 0 01-.61-1.368V3.182c0-.535.23-.995.609-1.368zm11.244 11.244l2.742 2.742-11.224 6.382 8.482-9.124zm3.816-2.169l2.445 1.39c.884.502.884 1.778 0 2.28l-2.445 1.39-2.991-2.991 2.991-2.069zM6.371 1.818l11.224 6.382-2.742 2.742-8.482-9.124z" />' +
+          '</svg>' +
+          '<div class="flex flex-col text-left leading-tight">' +
+          '<span class="text-[10px] font-medium uppercase tracking-[0.12em] ' +
+          subClass +
+          '">Coming soon on</span>' +
+          '<span class="text-[15px] font-semibold tracking-[-0.01em] mt-0.5">Google Play</span>' +
+          '</div>' +
+          '</a>' +
+          '<a href="' +
+          SIIKYU_CONFIG.storeUrls.appStore +
+          '" data-store-btn="appStore" aria-label="Siikyu coming soon on the Apple App Store" class="group inline-flex items-center justify-center sm:justify-start gap-3.5 px-5 py-3.5 rounded-2xl border transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ' +
+          btnClass +
+          '">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">' +
+          '<path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.13-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.09.08 2.2-.54 2.88-1.36z" />' +
+          '</svg>' +
+          '<div class="flex flex-col text-left leading-tight">' +
+          '<span class="text-[10px] font-medium uppercase tracking-[0.12em] ' +
+          subClass +
+          '">Coming soon on</span>' +
+          '<span class="text-[15px] font-semibold tracking-[-0.01em] mt-0.5">App Store</span>' +
+          '</div>' +
+          '</a>' +
+          '</div>'
+        );
+      }
+
+      function hydrateSharedComponents() {
+        document.querySelectorAll('.siikyu-logo-mount').forEach(function (el) {
+          el.innerHTML = buildSiikyuLogoHTML({
+            size: el.getAttribute('data-size') || 'md',
+            showWordmark: el.getAttribute('data-wordmark') !== 'false',
+            showTagline: el.getAttribute('data-tagline') === 'true',
+          });
+        });
+
+        document.querySelectorAll('.store-buttons-mount').forEach(function (el) {
+          el.innerHTML = buildStoreButtonsHTML(el.getAttribute('data-variant') || 'dark');
+        });
+
+        // Bind store button clicks for placeholder URLs
+        document.querySelectorAll('[data-store-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            const href = btn.getAttribute('href') || '';
+            if (href.startsWith('#')) {
+              e.preventDefault();
+              showToast('Siikyu is coming soon to Google Play & the App Store.');
+            }
+          });
+        });
+
+        // Set current copyright year dynamically
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+      }
+
+      /**
+       * ======================================================================
+       * 5. SCROLL REVEAL ANIMATIONS
+       * ======================================================================
+       */
+      function initRevealAnimations() {
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+          document.querySelectorAll('.reveal').forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+          return;
+        }
+
+        if (revealObserver) {
+          revealObserver.disconnect();
+        }
+
+        revealObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -28px 0px' }
+        );
+
+        const activeView = document.getElementById('view-' + currentPage);
+        if (!activeView) return;
+
+        activeView.querySelectorAll('.reveal').forEach(function (el) {
+          if (!el.classList.contains('is-visible')) {
+            revealObserver.observe(el);
+          }
+        });
+      }
+
+      /**
+       * ======================================================================
+       * 6. MULTI-PAGE NAVIGATION (HOME, ABOUT & CONTACT)
+       * ======================================================================
+       */
+      function setMobileMenu(isOpen) {
+        const drawer = document.getElementById('mobile-navigation');
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const openIcon = document.getElementById('icon-menu-open');
+        const closeIcon = document.getElementById('icon-menu-close');
+
+        if (!drawer || !toggleBtn) return;
+
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        toggleBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+
+        if (isOpen) {
+          drawer.classList.remove('max-h-0', 'opacity-0');
+          drawer.classList.add('max-h-80', 'opacity-100');
+          if (openIcon) openIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+        } else {
+          drawer.classList.remove('max-h-80', 'opacity-100');
+          drawer.classList.add('max-h-0', 'opacity-0');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+      }
+
+      function navigateToPage(pageName, skipScroll) {
+        if (!['home', 'about', 'contact'].includes(pageName)) {
+          pageName = 'home';
+        }
+        currentPage = pageName;
+
+        // Toggle active page section
+        document.querySelectorAll('.page-view').forEach(function (view) {
+          view.classList.add('hidden');
+        });
+        const targetView = document.getElementById('view-' + pageName);
+        if (targetView) {
+          targetView.classList.remove('hidden');
+        }
+
+        // Update desktop & mobile active links
+        document.querySelectorAll('[data-nav]').forEach(function (link) {
+          const isMatch = link.getAttribute('data-nav') === pageName;
+          if (
+            link.classList.contains('nav-link-desktop') ||
+            link.classList.contains('nav-link-mobile')
+          ) {
+            link.classList.toggle('is-active', isMatch);
+            if (isMatch) {
+              link.setAttribute('aria-current', 'page');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          }
+          if (link.classList.contains('footer-nav-link')) {
+            if (isMatch) {
+              link.className = 'footer-nav-link text-[#404040] font-medium transition-colors';
+            } else {
+              link.className = 'footer-nav-link text-[#525252] hover:text-[#404040] transition-colors';
+            }
+          }
+        });
+
+        // Update SEO title & meta description
+        const meta = SIIKYU_CONFIG.seo[pageName];
+        if (meta) {
+          document.title = meta.title;
+          const descTag = document.querySelector('meta[name="description"]');
+          if (descTag) {
+            descTag.setAttribute('content', meta.description);
+          }
+        }
+
+        setMobileMenu(false);
+
+        if (!skipScroll) {
+          try {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch (err) {
+            window.scrollTo(0, 0);
+          }
+        }
+
+        // Trigger reveal observers for the newly visible view
+        initRevealAnimations();
+      }
+
+      /**
+       * ======================================================================
+       * 7. GET THE APP MODAL
+       * ======================================================================
+       */
+      function openGetAppModal() {
+        const modal = document.getElementById('get-app-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeGetAppModal() {
+        const modal = document.getElementById('get-app-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      /**
+       * ======================================================================
+       * 8. CONTACT FORM VALIDATION & MAILTO FALLBACK HANDLER
+       * ======================================================================
+       */
+      function initContactForm() {
+        const form = document.getElementById('contact-form');
+        if (!form) return;
+
+        const fullNameInput = document.getElementById('contact-full-name');
+        const emailInput = document.getElementById('contact-email');
+        const subjectInput = document.getElementById('contact-subject');
+        const enquirySelect = document.getElementById('contact-enquiry-type');
+        const messageInput = document.getElementById('contact-message');
+        const recipientHint = document.getElementById('contact-recipient-hint');
+        const statusBanner = document.getElementById('contact-status-banner');
+        const submitBtn = document.getElementById('contact-submit-btn');
+        const submitLabel = document.getElementById('contact-submit-label');
+
+        // Update destination email hint dynamically based on Enquiry Type
+        if (enquirySelect && recipientHint) {
+          enquirySelect.addEventListener('change', function () {
+            recipientHint.textContent =
+              enquirySelect.value === 'Sales Enquiry'
+                ? SIIKYU_CONFIG.contactEmails.sales
+                : SIIKYU_CONFIG.contactEmails.support;
+          });
+        }
+
+        function setFieldError(fieldKey, inputEl, errorMessage) {
+          const errorEl = document.getElementById('error-' + fieldKey);
+          if (!inputEl || !errorEl) return;
+
+          if (errorMessage) {
+            inputEl.setAttribute('aria-invalid', 'true');
+            inputEl.classList.remove('border-[#404040]/15');
+            inputEl.classList.add('border-[#404040]', 'bg-[#ffffff]', 'ring-1', 'ring-[#404040]/20');
+            errorEl.innerHTML =
+              '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+              '<span>' +
+              errorMessage +
+              '</span>';
+            errorEl.classList.remove('hidden');
+          } else {
+            inputEl.removeAttribute('aria-invalid');
+            inputEl.classList.remove('border-[#404040]', 'bg-[#ffffff]', 'ring-1', 'ring-[#404040]/20');
+            inputEl.classList.add('border-[#404040]/15');
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+          }
+        }
+
+        // Clear individual field errors on input
+        [
+          { key: 'fullName', el: fullNameInput },
+          { key: 'email', el: emailInput },
+          { key: 'subject', el: subjectInput },
+          { key: 'message', el: messageInput },
+        ].forEach(function (item) {
+          if (!item.el) return;
+          item.el.addEventListener('input', function () {
+            setFieldError(item.key, item.el, '');
+            if (statusBanner) {
+              statusBanner.classList.add('hidden');
+            }
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          const fullName = fullNameInput.value.trim();
+          const email = emailInput.value.trim();
+          const subject = subjectInput.value.trim();
+          const enquiryType = enquirySelect.value;
+          const message = messageInput.value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          let hasErrors = false;
+
+          if (!fullName) {
+            setFieldError('fullName', fullNameInput, 'Please enter your full name.');
+            hasErrors = true;
+          } else {
+            setFieldError('fullName', fullNameInput, '');
+          }
+
+          if (!email) {
+            setFieldError('email', emailInput, 'Please enter your email address.');
+            hasErrors = true;
+          } else if (!emailRegex.test(email)) {
+            setFieldError('email', emailInput, 'Please enter a valid email address.');
+            hasErrors = true;
+          } else {
+            setFieldError('email', emailInput, '');
+          }
+
+          if (!subject) {
+            setFieldError('subject', subjectInput, 'Please enter a subject for your message.');
+            hasErrors = true;
+          } else {
+            setFieldError('subject', subjectInput, '');
+          }
+
+          if (!message) {
+            setFieldError('message', messageInput, 'Please enter your message.');
+            hasErrors = true;
+          } else if (message.length < 10) {
+            setFieldError(
+              'message',
+              messageInput,
+              'Please provide a little more detail (at least 10 characters).'
+            );
+            hasErrors = true;
+          } else {
+            setFieldError('message', messageInput, '');
+          }
+
+          if (hasErrors) {
+            statusBanner.className =
+              'rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed bg-[#ffffff] border-[#404040]/35 text-[#404040]';
+            statusBanner.innerHTML =
+              '<div class="flex items-start gap-3">' +
+              '<div class="space-y-1">' +
+              '<p class="font-semibold">Please check the highlighted fields.</p>' +
+              '<p class="text-[#525252]">Complete all required fields with valid information before continuing.</p>' +
+              '</div></div>';
+            return;
+          }
+
+          // Show loading state while constructing mailto draft
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Preparing Email...';
+
+          setTimeout(function () {
+            const recipient =
+              enquiryType === 'Sales Enquiry'
+                ? SIIKYU_CONFIG.contactEmails.sales
+                : SIIKYU_CONFIG.contactEmails.support;
+
+            const formattedSubject = '[' + enquiryType + '] ' + subject;
+            const formattedBody = [
+              'Full Name: ' + fullName,
+              'Email Address: ' + email,
+              'Enquiry Type: ' + enquiryType,
+              '',
+              'Message:',
+              message,
+            ].join('\n');
+
+            const mailtoUrl =
+              'mailto:' +
+              recipient +
+              '?subject=' +
+              encodeURIComponent(formattedSubject) +
+              '&body=' +
+              encodeURIComponent(formattedBody);
+
+            const launched = openMailtoSafely(mailtoUrl, recipient);
+
+            statusBanner.className =
+              'rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed bg-[#404040] border-[#404040] text-[#f5f5f5]';
+
+            const descriptionText = launched
+              ? 'We have prepared your message for ' +
+                recipient +
+                ' in your default email application. Please review and send it from your email app to complete your enquiry.'
+              : 'Your message is formatted for ' +
+                recipient +
+                '. Once hosted on your live domain, submitting will launch your default email application automatically.';
+
+            statusBanner.innerHTML =
+              '<div class="space-y-2">' +
+              '<p class="font-semibold">Your email draft is ready.</p>' +
+              '<p class="text-[#d4d4d4]">' +
+              descriptionText +
+              '</p>' +
+              '<div class="pt-1">' +
+              '<a href="' +
+              mailtoUrl +
+              '" id="retry-mailto-link" class="inline-flex items-center gap-1.5 text-xs font-medium text-[#f5f5f5] underline underline-offset-4 hover:text-[#ffffff]">' +
+              '<span>Open email draft again</span>' +
+              '</a>' +
+              '</div>' +
+              '</div>';
+
+            const retryLink = document.getElementById('retry-mailto-link');
+            if (retryLink) {
+              retryLink.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                openMailtoSafely(mailtoUrl, recipient);
+              });
+            }
+
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Send Message';
+          }, 350);
+        });
+      }
+
+      /**
+       * ======================================================================
+       * 9. INITIALIZE ALL EVENT LISTENERS ON DOM READY
+       * ======================================================================
+       */
+      document.addEventListener('DOMContentLoaded', function () {
+        hydrateSharedComponents();
+
+        // Render Lucide vector icons
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+
+        // Navbar scroll shadow effect
+        const header = document.getElementById('site-header');
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!header) return;
+            if (window.scrollY > 12) {
+              header.classList.add('navbar-scrolled');
+            } else {
+              header.classList.remove('navbar-scrolled');
+            }
+          },
+          { passive: true }
+        );
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        if (mobileToggle) {
+          mobileToggle.addEventListener('click', function () {
+            const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+            setMobileMenu(!isExpanded);
+          });
+        }
+
+        // Page navigation triggers (Home, About, Contact)
+        document.querySelectorAll('[data-nav]').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetPage = el.getAttribute('data-nav');
+            navigateToPage(targetPage, false);
+          });
+        });
+
+        // Placeholder legal links (Privacy Policy, Terms & Conditions)
+        document.querySelectorAll('[data-placeholder-link]').forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            e.preventDefault();
+            showToast('Coming soon — this page is currently in development.');
+          });
+        });
+
+        // Get the App buttons
+        document.querySelectorAll('[data-action="get-app"]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            setMobileMenu(false);
+            if (currentPage === 'home') {
+              const section = document.getElementById('get-the-app');
+              if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            } else {
+              openGetAppModal();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-action="open-app-modal"]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            openGetAppModal();
+          });
+        });
+
+        // Modal close listeners
+        const modalCloseBtn = document.getElementById('get-app-modal-close');
+        const modalBackdrop = document.getElementById('get-app-modal-backdrop');
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeGetAppModal);
+        if (modalBackdrop) modalBackdrop.addEventListener('click', closeGetAppModal);
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeGetAppModal();
+            setMobileMenu(false);
+          }
+        });
+
+        // Direct mailto links
+        document.querySelectorAll('[data-mailto]').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const email = link.getAttribute('data-mailto');
+            openMailtoSafely('mailto:' + email, email);
+          });
+        });
+
+        // Toast dismiss button
+        const toastDismissBtn = document.getElementById('toast-dismiss');
+        if (toastDismissBtn) {
+          toastDismissBtn.addEventListener('click', dismissToast);
+        }
+
+        // Initialize Contact Form validation & submission
+        initContactForm();
+
+        // Start on Home view and trigger initial reveal animations
+        navigateToPage('home', true);
+      });
+    })();
+  </script>
+</body>
+</html>
